@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:macro name="meca500_joint_interfaces" params="joint vel_limit use_mock_hardware">
+    <joint name="${joint}">
+      <xacro:if value="${use_mock_hardware}">
+        <command_interface name="position"/>
+        <command_interface name="velocity"/>
+      </xacro:if>
+      <xacro:unless value="${use_mock_hardware}">
+        <command_interface name="velocity">
+          <param name="min">-${vel_limit}</param>
+          <param name="max">${vel_limit}</param>
+        </command_interface>
+      </xacro:unless>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+  </xacro:macro>
+
+  <xacro:macro name="meca500_ros2_control" params="name robot_ip use_mock_hardware:=true">
+    <ros2_control name="${name}" type="system">
+      <hardware>
+        <xacro:if value="${use_mock_hardware}">
+          <plugin>mock_components/GenericSystem</plugin>
+          <param name="calculate_dynamics">true</param>
+        </xacro:if>
+        <xacro:unless value="${use_mock_hardware}">
+          <plugin>meca500_hardware/Meca500SystemHardware</plugin>
+          <param name="robot_ip">${robot_ip}</param>
+        </xacro:unless>
+      </hardware>
+
+      <xacro:meca500_joint_interfaces joint="meca_axis_1" vel_limit="2.61" use_mock_hardware="${use_mock_hardware}"/>
+      <xacro:meca500_joint_interfaces joint="meca_axis_2" vel_limit="2.61" use_mock_hardware="${use_mock_hardware}"/>
+      <xacro:meca500_joint_interfaces joint="meca_axis_3" vel_limit="3.14" use_mock_hardware="${use_mock_hardware}"/>
+      <xacro:meca500_joint_interfaces joint="meca_axis_4" vel_limit="5.23" use_mock_hardware="${use_mock_hardware}"/>
+      <xacro:meca500_joint_interfaces joint="meca_axis_5" vel_limit="5.23" use_mock_hardware="${use_mock_hardware}"/>
+      <xacro:meca500_joint_interfaces joint="meca_axis_6" vel_limit="8.72" use_mock_hardware="${use_mock_hardware}"/>
+    </ros2_control>
+  </xacro:macro>
+</robot>

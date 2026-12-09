@@ -1,0 +1,13 @@
+digraph G {
+"base_link" -> "link_1"[label=" Broadcaster: default_authority\nAverage rate: 39.602\nBuffer length: 4.974\nMost recent transform: 1795479319.48721\nOldest transform: 1795479314.512753\n"];
+"world" -> "base_link"[label=" Broadcaster: default_authority\nAverage rate: 10000.0\nBuffer length: 0.0\nMost recent transform: 0.0\nOldest transform: 0.0\n"];
+"link_1" -> "link_2"[label=" Broadcaster: default_authority\nAverage rate: 39.602\nBuffer length: 4.974\nMost recent transform: 1795479319.48721\nOldest transform: 1795479314.512753\n"];
+"link_2" -> "link_3"[label=" Broadcaster: default_authority\nAverage rate: 39.602\nBuffer length: 4.974\nMost recent transform: 1795479319.48721\nOldest transform: 1795479314.512753\n"];
+"link_3" -> "link_4"[label=" Broadcaster: default_authority\nAverage rate: 39.602\nBuffer length: 4.974\nMost recent transform: 1795479319.48721\nOldest transform: 1795479314.512753\n"];
+"link_4" -> "link_5"[label=" Broadcaster: default_authority\nAverage rate: 39.602\nBuffer length: 4.974\nMost recent transform: 1795479319.48721\nOldest transform: 1795479314.512753\n"];
+"link_5" -> "link_6"[label=" Broadcaster: default_authority\nAverage rate: 39.602\nBuffer length: 4.974\nMost recent transform: 1795479319.48721\nOldest transform: 1795479314.512753\n"];
+edge [style=invis];
+ subgraph cluster_legend { style=bold; color=black; label ="view_frames Result";
+"Recorded at time: 1795479319.4982874"[ shape=plaintext ] ;
+}->"world";
+}

@@ -1,0 +1,9 @@
+<library path="meca500_hardware">
+  <class name="meca500_hardware/Meca500SystemHardware" 
+         type="meca500_hardware::Meca500SystemHardware" 
+         base_class_type="hardware_interface::SystemInterface">
+    <description>
+      ROS 2 Hardware interface for Mecademic Meca500 via Joint velocity commands.
+    </description>
+  </class>
+</library>

@@ -1,0 +1,51 @@
+import rclpy
+
+from moveit.planning import MoveItPy
+from moveit_configs_utils import MoveItConfigsBuilder
+
+
+def main():
+    rclpy.init()
+
+    moveit = None
+
+    try:
+        config = (
+            MoveItConfigsBuilder(
+                "panda",
+                package_name="moveit_resources_panda_moveit_config"
+            )
+            .to_moveit_configs()
+            .to_dict()
+        )
+
+        print("Pipeline list:", config.get("planning_pipelines"))
+        print("Default pipeline:", config.get("default_planning_pipeline"))
+        print("OMPL:", config.get("ompl"))
+
+        moveit = MoveItPy(
+            node_name="panda_test",
+            config_dict=config
+        )
+
+        print("\nPanda MoveItPy initialised!")
+
+        arm = moveit.get_planning_component("panda_arm")
+
+        print("Planning component:", arm)
+        print("Panda planning pipeline loaded successfully.")
+
+    except Exception as error:
+        print("\nPanda test failed:")
+        print(repr(error))
+
+    finally:
+        if moveit is not None:
+            moveit.shutdown()
+
+        rclpy.shutdown()
+
+
+if __name__ == "__main__":
+    main()
+

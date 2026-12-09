@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="Meca500_R4">
+
+  <xacro:arg name="robot_ip" default="192.168.1.101"/>
+  <xacro:arg name="use_mock_hardware" default="true"/>
+
+  <xacro:include filename="meca500_macro.xacro"/>
+  <xacro:include filename="meca500.ros2_control.xacro"/>
+
+  <link name="world"/>
+
+  <xacro:meca500 parent="world">
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </xacro:meca500>
+
+  <xacro:meca500_ros2_control name="Meca500System"
+                              robot_ip="$(arg robot_ip)"
+                              use_mock_hardware="$(arg use_mock_hardware)"/>
+
+</robot>

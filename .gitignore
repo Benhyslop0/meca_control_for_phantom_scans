@@ -1,0 +1,20 @@
+# ROS2 generated files
+build/
+install/
+log/
+
+# Python virtual environments
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+*.egg-info/
+
+# IDE
+.vscode/
+
+# Temporary files
+*.tmp
+*.bak

@@ -1,0 +1,20 @@
+from ultralytics import YOLO
+ 
+DATA = "/home/benhyslop/meca_project/Testing/cameralib/yolo_stuff/yolo_seg_dataset/data.yaml"
+ 
+ 
+def main():
+    model = YOLO("yolo26n-seg.pt") 
+ 
+    model.train(
+        data=DATA,
+        epochs=100,
+        imgsz=640,
+        batch=8,        
+        patience=30,     
+        project="runs_seg",
+        name="phantom_stomach",
+    )
+
+if __name__ == "__main__":
+    main()
